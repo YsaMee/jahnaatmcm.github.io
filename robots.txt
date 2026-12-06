@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ysamee.github.io/jahnaatmcm.github.io/sitemap.xml

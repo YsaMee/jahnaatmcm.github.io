@@ -3,174 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jahna Raya A. Royo | Computer Science Student Portfolio</title>
-  <meta name="description" content="Explore Jahna Raya A. Royo's web development and programming projects, including Python games, a wellness prototype, and student web applications.">
-  <meta property="og:title" content="Jahna Raya A. Royo | Computer Science Student Portfolio">
-  <meta property="og:description" content="Explore Jahna's web development and programming projects, including Python games, a wellness prototype, and student web applications.">
+  <meta name="theme-color" content="#fbf8fc">
+  <title>Jahna Raya A. Royo — Computer Science Student &amp; Developer</title>
+  <meta name="description" content="Meet Jahna Raya A. Royo, a Computer Science student at Mapúa Malayan Colleges Mindanao. Explore her web apps, games, UX projects, and credentials.">
+  <meta name="author" content="Jahna Raya A. Royo">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Jahna Raya A. Royo — Computer Science Student &amp; Developer">
+  <meta property="og:description" content="A Computer Science student at Mapúa Malayan Colleges Mindanao building thoughtful web apps, games, and human-centered experiences.">
+  <meta property="og:image" content="statics/shareshelf.png">
+  <meta property="og:image:alt" content="ShareShelf, a student resource-sharing web app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jahna Raya A. Royo — Computer Science Student &amp; Developer">
+  <meta name="twitter:description" content="Projects, credentials, and experiments by Jahna Raya A. Royo.">
+  <meta name="twitter:image" content="statics/shareshelf.png">
+  <link rel="icon" href="statics/mcmixdown.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://ysamee.github.io/jahnaatmcm.github.io/">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Jahna Raya A. Royo — Portfolio",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Jahna Raya A. Royo",
+      "alternateName": "Jahna Royo",
+      "description": "Computer Science student at Mapúa Malayan Colleges Mindanao",
+      "image": "statics/jahna.jpg",
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Mapúa Malayan Colleges Mindanao"},
+      "sameAs": ["https://github.com/YsaMee", "https://www.linkedin.com/in/jahna-raya-royo-cs/"],
+      "knowsAbout": ["Computer Science", "Web Development", "Human-Computer Interaction", "Game Development"],
+      "subjectOf": [
+        {"@type":"CreativeWork","name":"ShareShelf","url":"https://github.com/YsaMee/ShareShelf"},
+        {"@type":"CreativeWork","name":"BPulse — Blood Pressure Tracker","url":"https://github.com/YsaMee/BPulse-Blood-Pressure-Tracker"},
+        {"@type":"CreativeWork","name":"Pause+Play","url":"https://github.com/YsaMee/Pause-Play"},
+        {"@type":"CreativeWork","name":"Malayan Colleges Mixdown","url":"https://github.com/YsaMee/Malayan-Colleges-Mixdown"},
+        {"@type":"CreativeWork","name":"Traveler's Tavern","url":"https://github.com/YsaMee/TravelersTavern"}
+      ]
+    }
+  }
+  </script>
+  <script>
+    const canonical = document.querySelector('link[rel="canonical"]');
+    canonical.href = location.origin + location.pathname;
+    for (const selector of ['meta[property="og:url"]']) {
+      let tag = document.querySelector(selector);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute('property', 'og:url');
+        document.head.append(tag);
+      }
+      tag.content = canonical.href;
+    }
+    for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+      document.querySelector(selector).content = new URL('statics/shareshelf.png', location.href).href;
+    }
+    const profileData = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+    profileData.url = canonical.href;
+    profileData.mainEntity.url = canonical.href;
+    profileData.mainEntity.image = new URL('statics/jahna.jpg', location.href).href;
+    document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(profileData);
+  </script>
 </head>
-<body class="portfolio">
-  <nav aria-label="Portfolio">
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-    </ul>
-  </nav>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Jahna Royo home">JR<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-menu" id="primary-menu">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#certifications">Certifications</a>
+        <a class="nav-link" href="#about">About</a>
+        <button class="button button-small button-plum connect-trigger" type="button">Let's connect <span aria-hidden="true">↗</span></button>
+      </div>
+    </nav>
+  </header>
 
-  <main>
-    <section id="home">
-      <div class="home-profile">
-        <div class="home-profile__copy">
-          <h1>Jahna Raya A. Royo</h1>
-          <p>I am a passionate computer science student learning to build innovative software solutions. I like to create interactive and engaging user experiences.</p>
+  <main id="main">
+    <section class="hero section-shell" id="home" aria-labelledby="hero-title">
+      <div class="hero-topline">
+        <p class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE · MMCM</p>
+        <div class="hero-tools">
+          <span class="mono-label">PORTFOLIO / 2026</span>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
         </div>
-        <button class="profile-flip" type="button" aria-label="Jahna's profile photo and details" aria-pressed="false">
-          <span class="profile-flip__inner">
-            <span class="profile-flip__front">
-              <img src="statics/jahna.jpg" alt="">
-            </span>
-            <span class="profile-flip__back">
-              <img src ="statics/jahnaback.png" alt="">
-            </span>
-          </span>
-        </button>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Hi, I'm</p>
+          <h1 id="hero-title">Jahna Raya<br><span>A. Royo</span></h1>
+          <p class="hero-lede">Computer Science student, curious builder, and believer that good software should feel as thoughtful as it works.</p>
+          <p class="hero-detail">Currently learning, designing, and making things at <strong>Mapúa Malayan Colleges Mindanao.</strong></p>
+          <div class="hero-actions">
+            <a class="button button-plum" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://www.linkedin.com/in/jahna-raya-royo-cs/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="https://github.com/YsaMee" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-note"><span class="note-star" aria-hidden="true">✳</span> Currently turning curiosity into code.</p>
+        </div>
+        <aside class="game-card" aria-labelledby="game-title">
+          <div class="game-head">
+            <div><p class="eyebrow">A LITTLE SIDE QUEST</p><h2 id="game-title">Mixdown Mini<span class="game-pixel" aria-hidden="true">▦</span></h2></div>
+            <button type="button" class="mute-toggle" aria-pressed="false" aria-label="Mute game sounds">♫ <span>Sound on</span></button>
+          </div>
+          <p class="game-caption">A tiny rhythm-game nod to Malayan Colleges Mixdown. Catch the beat as it reaches the line.</p>
+          <div class="game-stats" aria-live="polite">
+            <div><span>SCORE</span><strong id="score">0000</strong></div>
+            <div><span>STREAK</span><strong id="streak">0×</strong></div>
+            <div><span>TIME</span><strong id="timer">30</strong></div>
+          </div>
+          <div class="game-board" id="game-board" aria-label="Four lane rhythm game">
+            <div class="hit-line" aria-hidden="true"></div>
+            <div class="game-lane" data-lane="0"><span class="lane-key">D</span></div>
+            <div class="game-lane" data-lane="1"><span class="lane-key">F</span></div>
+            <div class="game-lane" data-lane="2"><span class="lane-key">J</span></div>
+            <div class="game-lane" data-lane="3"><span class="lane-key">K</span></div>
+            <p class="game-overlay" id="game-overlay">Ready when you are<span>Press start to play</span></p>
+          </div>
+          <div class="game-controls">
+            <button class="button button-game" id="game-start" type="button">Start a round <span aria-hidden="true">▶</span></button>
+            <p>Use <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> or tap the pads</p>
+          </div>
+          <div class="touch-pads" aria-label="Game touch controls">
+            <button type="button" data-hit="0" aria-label="Hit lane D">D</button><button type="button" data-hit="1" aria-label="Hit lane F">F</button><button type="button" data-hit="2" aria-label="Hit lane J">J</button><button type="button" data-hit="3" aria-label="Hit lane K">K</button>
+          </div>
+        </aside>
+      </div>
+      <div class="summary-strip" aria-label="Portfolio at a glance">
+        <div><strong>05</strong><span>PROJECTS<br>BUILT WITH CARE</span></div>
+        <div><strong>10</strong><span>CERTIFICATIONS<br>&amp; CREDENTIALS</span></div>
+        <div><strong>04</strong><span>DISCIPLINES<br>IN THE MIX</span></div>
+        <div><strong>∞</strong><span>IDEAS<br>STILL IN PROGRESS</span></div>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        
-        <!-- Traveler’s Tavern -->
-        <article class="project-card">
-            <img class="project-card__image" src="statics/travelerstav.jpg" alt="A logo image of Traveler’s Tavern" loading="lazy">
-          <h3><a href="https://github.com/YsaMee/TravelersTavern" target="_blank" rel="noopener noreferrer">Traveler’s Tavern</a></h3>
-            <p class="project-card__tags"><strong>🛠️ Python · Text UI · Menu System · Receipt Generation</strong></p>
-          <p>A Python command-line mock kiosk for a self-ordering restaurant, with order customization and receipt generation.</p>
-        </article>
+    <section class="content-section section-shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">SELECTED WORK <span class="heading-mark">✳</span></p><h2 id="projects-title">Made with a<br><span>little bit of everything.</span></h2></div>
+        <p class="section-intro">From practical web apps to playful experiments—these are a few things I've been learning by making.</p>
+      </div>
+      <div class="filter-row">
+        <div class="filter-tabs" role="group" aria-label="Filter projects by discipline">
+          <button class="filter-tab is-selected" type="button" data-project-filter="all" aria-pressed="true">All work <span>05</span></button>
+          <button class="filter-tab" type="button" data-project-filter="web" aria-pressed="false">Web apps</button>
+          <button class="filter-tab" type="button" data-project-filter="games" aria-pressed="false">Games &amp; CLI</button>
+          <button class="filter-tab" type="button" data-project-filter="ux" aria-pressed="false">UX &amp; health</button>
+        </div>
+        <label class="search-box"><span class="sr-only">Search projects</span><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project…" autocomplete="off"></label>
+      </div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <p class="empty-state" id="project-empty" hidden>No projects match that search. Try another keyword.</p>
+    </section>
 
-        <!-- Malayan Colleges Mixdown -->
-        <article class="project-card">
-          <img class="project-card__image" src="statics/mcmixdown.jpg" alt="Gameplay from Malayan Colleges Mixdown, a rhythm game inspired by the MMCM Hymn" loading="lazy">
-          <h3><a href="https://github.com/YsaMee/Malayan-Colleges-Mixdown" target="_blank" rel="noopener noreferrer">Malayan Colleges Mixdown</a></h3>
-            <p class="project-card__tags"><strong>✨ Python · pygame · Game Development · Custom Music</strong></p>
-          <p>A Python and pygame rhythm game featuring a custom chiptune remix of the MMCM Hymn.</p>
-        </article>
-
-        <!-- ShareShelf -->
-        <article class="project-card">
-            <img class="project-card__image" src="statics/shareshelf.png" alt="A photo of ShareShelf's landing page" loading="lazy">
-          <h3><a href="https://github.com/YsaMee/ShareShelf" target="_blank" rel="noopener noreferrer">ShareShelf</a></h3>
-            <p class="project-card__tags"><strong>🤝 Group Project · Python · Django · SWI-Prolog · Web App</strong></p>
-          <p>A group project: a Django web app and SWI-Prolog-powered system for students to donate or lend academic supplies, request items, arrange handoffs, and track returns.</p>
-        </article>
-
-        <!-- BPulse — Blood Pressure Tracker -->
-        <article class="project-card">
-             <img class="project-card__image project-card__image--bpulse" src="statics/bpulse.png" alt="BPulse blood pressure tracker logo" loading="lazy">
-          <h3><a href="https://github.com/YsaMee/BPulse-Blood-Pressure-Tracker" target="_blank" rel="noopener noreferrer">BPulse — Blood Pressure Tracker</a></h3>
-            <p class="project-card__tags"><strong>🤝 Collaboration with Yma Khaliya Basio · Python · Flask · Health Tech · Data Tracking</strong></p>
-          <p>Logs blood pressure readings and medications, shows trends, and exports reports. Not a medical device.</p>
-        </article>
-
-        <!-- Pause+Play -->
-        <article class="project-card">
-            <img class="project-card__image" src="statics/pauseplay.png" alt="Pause+Play wellness prototype pages" loading="lazy">
-          <h3><a href="https://github.com/YsaMee/Pause-Play" target="_blank" rel="noopener noreferrer">Pause+Play</a></h3>
-            <p class="project-card__tags"><strong>📱 Prototype · UX/UI · Gamification · Wellness</strong></p>
-          <p>An HCI research prototype that helps gamers build healthier habits with non-intrusive reminders, mood journaling, and gamified wellness features.</p>
-        </article>
+    <section class="content-section cert-section" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-shell">
+        <div class="section-heading cert-heading">
+          <div><p class="eyebrow">LEARNING IN PUBLIC <span class="heading-mark">✳</span></p><h2 id="certifications-title">Little milestones,<br><span>big building blocks.</span></h2></div>
+          <p class="section-intro">A collection of courses, badges, and skills gathered along the way.</p>
+        </div>
+        <div class="filter-row cert-filters">
+          <div class="filter-tabs" role="group" aria-label="Filter credentials by topic">
+            <button class="filter-tab is-selected" type="button" data-cert-filter="all" aria-pressed="true">All <span>10</span></button>
+            <button class="filter-tab" type="button" data-cert-filter="cloud" aria-pressed="false">Cloud &amp; CS</button>
+            <button class="filter-tab" type="button" data-cert-filter="ux" aria-pressed="false">UX &amp; HCI</button>
+            <button class="filter-tab" type="button" data-cert-filter="data" aria-pressed="false">Data &amp; productivity</button>
+          </div>
+          <div class="credential-controls">
+            <label class="search-box"><span class="sr-only">Search credentials by name, issuer, or ID</span><span aria-hidden="true">⌕</span><input id="cert-search" type="search" placeholder="Issuer, credential ID…" autocomplete="off"></label>
+            <label class="sr-only" for="cert-sort">Sort credentials</label>
+            <select class="sort-select" id="cert-sort"><option value="newest">Newest</option><option value="issuer">Issuer A–Z</option></select>
+          </div>
+        </div>
+        <div class="cert-grid" id="cert-grid" aria-live="polite"></div>
+        <p class="empty-state" id="cert-empty" hidden>No credentials found. Try a different search.</p>
       </div>
     </section>
 
-    <section id="certifications">
-      <h2>Certifications</h2>
-      <ul class="certification-list">
-        <li class="certification-item">
-          <img class="certification-item__image" src="statics/aws-academy-graduate-cloud-foundations-training-bad.png" alt="AWS Academy Cloud Foundations training badge" loading="lazy">
-          <div class="certification-item__content">
-            <h3>AWS Academy Graduate - Cloud Foundations - Training Badge</h3>
-            <p>Amazon Web Services (AWS) · Issued October 2026</p>
-            <a href="https://www.credly.com/badges/3b2421f6-8f0b-4147-892f-993625a272c7/linked_in_profile" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Intermediate C++ Programming Techniques</h3>
-            <p>Microsoft · Issued March 2026 · Credential ID: 9J28946EAIE6</p>
-            <a href="https://www.coursera.org/account/accomplishments/certificate/9J28946EAIE6" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <img class="certification-item__image" src="statics/microsoft-office-specialist-excel-associate-microsoft-365-apps.png" alt="Microsoft Office Specialist Excel Associate badge" loading="lazy">
-          <div class="certification-item__content">
-            <h3>Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)</h3>
-            <p>Microsoft · Issued October 2025 · Expires October 2030</p>
-            <a href="https://www.credly.com/badges/f3f36586-74af-453d-8588-b664b01053b9/linked_in_profile" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Introduction to Computers and Office Productivity Software</h3>
-            <p>The Hong Kong University of Science and Technology · Issued September 2025 · Credential ID: Q0NAPQB2LRTT</p>
-            <a href="https://www.coursera.org/account/accomplishments/records/Q0NAPQB2LRTT" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Foundations of User Experience (UX) Design</h3>
-            <p>Google · Issued July 2025 · Credential ID: UOXZ8XL7BCPW</p>
-            <a href="https://www.coursera.org/account/accomplishments/records/UOXZ8XL7BCPW" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>What is Data Science?</h3>
-            <p>IBM · Issued July 2025 · Credential ID: AZT6HCTD8BZ7</p>
-            <a href="https://www.coursera.org/account/accomplishments/records/AZT6HCTD8BZ7" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Build Wireframes and Low Fidelity Prototypes</h3>
-            <p>Google · Issued July 2025 · Credential ID: ABTHRI16ZILY</p>
-            <a href="https://www.coursera.org/verify/ABTHRI16ZILY" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <img class="certification-item__image" src="statics/data-science-orientation.png" alt="IBM Data Science Orientation badge" loading="lazy">
-          <div class="certification-item__content">
-            <h3>Data Science Orientation</h3>
-            <p>IBM · Issued June 2025</p>
-            <a href="https://www.credly.com/badges/7c772172-4786-42a4-b184-26305aae0306" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Introduction to User Experience Design</h3>
-            <p>Georgia Institute of Technology · Issued May 2025 · Credential ID: SBJU5CVMV4IR</p>
-            <a href="https://www.coursera.org/account/accomplishments/verify/SBJU5CVMV4IR" target="_blank" rel="noopener noreferrer">View credential</a>
-          </div>
-        </li>
-        <li class="certification-item">
-          <div class="certification-item__content">
-            <h3>Input and Interaction</h3>
-            <p>University of California San Diego · Issued May 2025 · Credential ID: T40ZOQWPESBI</p>
-          </div>
-        </li>
-      </ul>
+    <section class="content-section about-section section-shell" id="about" aria-labelledby="about-title">
+      <div class="section-heading about-heading">
+        <div><p class="eyebrow">A LITTLE ABOUT ME <span class="heading-mark">✳</span></p><h2 id="about-title">The person behind<br><span>the pixels.</span></h2></div>
+        <p class="section-intro">Student by day, tinkerer by… also day. I love the space where technology meets people, and the small details that make a product feel welcoming.</p>
+      </div>
+      <div class="about-grid">
+        <div class="id-card-wrap">
+          <div class="lanyard" aria-hidden="true"><span></span><span></span></div>
+          <button class="id-card" id="id-card" type="button" aria-pressed="false" aria-label="Flip student developer ID card to see the back">
+            <span class="id-card-inner">
+              <span class="id-face id-front">
+                <span class="id-top"><span class="id-logo">M<span>·</span></span><span>STUDENT<br>DEVELOPER PASS</span></span>
+                <span class="id-photo-wrap"><img src="statics/jahna.jpg" alt="Portrait of Jahna Raya A. Royo" loading="lazy"></span>
+                <span class="id-name">Jahna Raya<br>A. Royo</span>
+                <span class="id-handle">@YsaMee</span>
+                <span class="id-rule"></span>
+                <span class="id-meta"><span>TRACK<strong>Computer Science</strong></span><span>COHORT<strong>MMCM · 2026</strong></span></span>
+                <span class="id-card-footer"><span>MAPÚA MALAYAN COLLEGES MINDANAO</span><span>FLIP ↻</span></span>
+              </span>
+              <span class="id-face id-back">
+                <span class="id-back-mark">JR<span>·</span></span><span class="magnetic-strip"></span>
+                <span class="id-back-title">AUTHORIZED HOLDER</span>
+                <span class="id-signature">Jahna Royo</span>
+                <span class="id-back-rule"></span>
+                <span class="id-back-title">CORE DISCIPLINES</span>
+                <span class="id-disciplines">Web development · UX &amp; HCI<br>Programming · Creative tech</span>
+                <span class="id-back-links">GITHUB <strong>github.com/YsaMee</strong><br>LINKEDIN <strong>jahna-raya-royo-cs</strong></span>
+                <span class="id-card-footer"><span>MAPÚA MALAYAN COLLEGES MINDANAO</span><span>FLIP ↻</span></span>
+              </span>
+            </span>
+          </button>
+          <p class="card-hint">A little ID card magic. Click or press Enter to flip.</p>
+          <button class="flip-card-button" id="flip-card-button" type="button">Flip ID card <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="about-copy">
+          <p class="about-quote">“The best way to learn is to make something, share it, and make the next thing a little better.”</p>
+          <p>I'm studying Computer Science at Mapúa Malayan Colleges Mindanao, where I've explored full-stack web development, Python, data, and human-computer interaction. I enjoy working across disciplines and learning from every project.</p>
+          <p>Outside the code, you'll find me sketching ideas, finding new music, or thinking about how a small interaction can make somebody's day easier.</p>
+          <div class="about-stamp" aria-hidden="true"><span>MADE WITH</span><strong>curiosity</strong><span>IN DAVAO CITY ✳</span></div>
+        </div>
+      </div>
     </section>
   </main>
-  <script>
-    const profileFlip = document.querySelector(".profile-flip");
 
-    profileFlip.addEventListener("click", () => {
-      const isFlipped = profileFlip.getAttribute("aria-pressed") !== "true";
-      profileFlip.setAttribute("aria-pressed", String(isFlipped));
-      profileFlip.classList.toggle("is-flipped", isFlipped);
-    });
-  </script>
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <div><a class="wordmark footer-mark" href="#home">JR<span>.</span></a><p>Designed &amp; built with curiosity, in Davao City.</p></div>
+      <div class="footer-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+        <button class="footer-connect connect-trigger" type="button">Let's connect <span aria-hidden="true">↗</span></button>
+        <a href="#home" class="back-top">Back to top ↑</a>
+      </div>
+      <p class="footer-note">© <span id="current-year">2026</span> Jahna Raya A. Royo <span>·</span> Made for the curious.</p>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><span class="eyebrow">A CLOSER LOOK</span><button class="icon-button dialog-close" type="button" aria-label="Close case study">×</button></div>
+    <div id="dialog-content"></div>
+    <div class="dialog-bottom"><span id="dialog-count" class="mono-label"></span><div><button class="button button-quiet dialog-prev" type="button" aria-label="Previous project">← Previous</button><button class="button button-quiet dialog-next" type="button" aria-label="Next project">Next →</button></div></div>
+  </dialog>
+
+  <dialog class="connect-dialog" id="connect-dialog" aria-labelledby="connect-title">
+    <div class="dialog-top"><span class="eyebrow">OPEN THE DOOR</span><button class="icon-button connect-close" type="button" aria-label="Close connect dialog">×</button></div>
+    <h2 id="connect-title">Let's make<br><span>something good.</span></h2>
+    <p class="connect-intro">Have a project idea, a question, or just want to say hi? Pick your favorite corner of the internet.</p>
+    <div class="connect-links">
+      <a href="mailto:royojahna@gmail.com?subject=Hello%20Jahna&amp;body=Hi%20Jahna%2C%0A%0A"><span>Email</span><span>Open your email app ↗</span></a>
+      <a href="https://www.linkedin.com/in/jahna-raya-royo-cs/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>Connect professionally ↗</span></a>
+      <a href="https://github.com/YsaMee" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>See what I'm building ↗</span></a>
+    </div>
+    <div class="message-builder">
+      <label for="message-select">Need a first line? Pick a vibe.</label>
+      <select id="message-select"><option value="hello">A friendly hello</option><option value="project">A project idea</option><option value="collab">A collaboration</option></select>
+      <button class="button button-plum copy-message" type="button">Copy a ready-to-send note <span aria-hidden="true">↗</span></button>
+    </div>
+    <button class="copy-url" type="button">Copy portfolio link <span aria-hidden="true">⧉</span></button>
+    <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="script.js" defer></script>
 </body>
 </html>
