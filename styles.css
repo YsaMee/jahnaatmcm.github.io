@@ -186,36 +186,17 @@ kbd { display: inline-grid; width: 19px; height: 20px; place-items: center; bord
 .about-section { padding-top: 120px; padding-bottom: 120px; }
 .about-heading { margin-bottom: 2.7rem; }
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(3rem, 9vw, 8rem); }
-.id-card-wrap { position: relative; width: min(100%, 380px); margin: 0 auto; padding-top: 70px; perspective: 1100px; }
+.id-card-wrap { position: relative; width: min(100%, 330px); margin: 0 auto; padding-top: 70px; perspective: 1100px; }
 .lanyard { position: absolute; top: 0; left: 50%; display: flex; width: 95px; height: 130px; justify-content: center; gap: 12px; transform: translateX(-50%); transform-origin: 50% 0; animation: lanyard-sway 4.8s ease-in-out infinite; }
 @keyframes lanyard-sway { 0%, 100% { transform: translateX(-50%) rotate(-2deg); } 50% { transform: translateX(-50%) rotate(2deg); } }
 .lanyard span { width: 24px; height: 100px; border: 7px solid var(--rose); border-top: 0; border-radius: 0 0 14px 14px; opacity: .8; }
 .lanyard::after { position: absolute; bottom: 0; width: 36px; height: 19px; content: ""; border: 5px solid var(--rose); border-top: 0; border-radius: 0 0 12px 12px; }
-.id-card { position: relative; width: 100%; height: 430px; padding: 0; border: 0; border-radius: 10px; background: transparent; box-shadow: var(--shadow); cursor: pointer; transform-style: preserve-3d; transition: transform .16s ease-out; }
+.id-card { position: relative; display: block; width: 100%; aspect-ratio: 591 / 1004; padding: 0; border: 0; border-radius: 10px; background: transparent; box-shadow: var(--shadow); cursor: pointer; transform-style: preserve-3d; transition: transform .16s ease-out; }
 .id-card-inner { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
 .id-card.is-flipped .id-card-inner { transform: rotateY(180deg); }
-.id-face { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; padding: 21px; border: 1px solid color-mix(in srgb, var(--rose) 30%, var(--line)); border-radius: 10px; backface-visibility: hidden; background: linear-gradient(145deg, var(--surface) 30%, var(--surface-tint)); text-align: left; }
-.id-face::after { position: absolute; inset: 0; z-index: 1; content: ""; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 27%) 46%, transparent 58%); opacity: var(--glare, .15); }
-.id-back { transform: rotateY(180deg); background: linear-gradient(145deg, var(--surface-tint), var(--surface)); }
-.id-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 500 .58rem/1.5 var(--mono); letter-spacing: .08em; }
-.id-logo, .id-back-mark { color: var(--plum-deep); font: 800 1.45rem var(--display); letter-spacing: -.1em; }
-.id-photo-wrap { width: 126px; height: 143px; margin: 22px 0 13px; overflow: hidden; border: 5px solid var(--surface); border-radius: 4px; box-shadow: 0 4px 16px rgb(41 32 46 / 12%); }
-.id-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.id-name { color: var(--ink); font: 800 1.65rem/1.08 var(--display); letter-spacing: -.065em; }
-.id-handle { margin-top: .3rem; color: var(--plum); font: 500 .74rem var(--mono); }
-.id-rule, .id-back-rule { height: 1px; margin: 13px 0 11px; background: var(--line); }
-.id-meta { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-.id-meta span, .id-card-footer, .id-back-title { color: var(--muted); font: 500 .53rem/1.5 var(--mono); letter-spacing: .07em; }
-.id-meta strong { display: block; margin-top: .17rem; color: var(--ink); font: 600 .7rem var(--body); letter-spacing: 0; }
-.id-card-footer { display: flex; justify-content: space-between; gap: .3rem; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: .45rem; }
-.id-back-mark { margin-bottom: 12px; font-size: 1.65rem; }
-.magnetic-strip { height: 34px; margin: 0 -21px 24px; background: repeating-linear-gradient(90deg, #342539 0 4px, #4a354f 4px 6px); }
-.id-back-title { margin: 0 0 5px; }
-.id-signature { color: var(--plum-deep); font: italic 1.4rem Georgia, serif; }
-.id-back-rule { margin: 10px 0 14px; }
-.id-disciplines { color: var(--ink); font-size: .78rem; line-height: 1.7; }
-.id-back-links { margin-top: 18px; color: var(--muted); font: .54rem/2 var(--mono); }
-.id-back-links strong { color: var(--ink); font-weight: 400; }
+.id-face { position: absolute; inset: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--rose) 30%, var(--line)); border-radius: 10px; backface-visibility: hidden; }
+.id-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.id-back { transform: rotateY(180deg); }
 .card-hint { margin: .85rem 0 .4rem; color: var(--muted); font-size: .72rem; text-align: center; }
 .flip-card-button { display: block; min-height: 44px; margin: 0 auto; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--plum-deep); font-size: .75rem; font-weight: 700; cursor: pointer; }
 .about-copy { position: relative; max-width: 470px; padding-bottom: 45px; }
@@ -234,6 +215,8 @@ kbd { display: inline-grid; width: 19px; height: 20px; place-items: center; bord
 .back-top { color: var(--muted); font-weight: 500; }
 .footer-note { grid-column: 1 / -1; margin: .8rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .68rem; }
 .footer-note span { padding: 0 .25rem; color: var(--rose); }
+.legacy-link { margin-left: .5rem; color: var(--muted); text-decoration: none; }
+.legacy-link:hover, .legacy-link:focus-visible { color: var(--plum); text-decoration: underline; }
 
 dialog { max-height: min(86vh, 850px); padding: 0; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--surface); box-shadow: 0 28px 90px rgb(20 10 25 / 30%); }
 dialog::backdrop { background: rgb(26 17 30 / 62%); backdrop-filter: blur(5px); }
@@ -327,9 +310,6 @@ body.dialog-open { overflow: hidden; }
   .sort-select { max-width: 115px; padding-left: .5rem; font-size: .68rem; }
   .about-section { padding-top: 75px; padding-bottom: 75px; }
   .about-grid { grid-template-columns: 1fr; gap: 2.8rem; }
-  .id-card-wrap { width: min(100%, 340px); }
-  .id-card { height: 410px; }
-  .id-photo-wrap { height: 130px; }
   .about-copy { padding-bottom: 60px; }
   .about-stamp { width: 90px; height: 90px; right: 0; }
   .about-stamp strong { font-size: .82rem; }

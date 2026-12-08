@@ -256,7 +256,7 @@ const card = document.querySelector("#id-card");
 function flipCard() {
   const flipped = card.classList.toggle("is-flipped");
   card.setAttribute("aria-pressed", String(flipped));
-  card.setAttribute("aria-label", `Flip student developer ID card to see the ${flipped ? "front" : "back"}`);
+  card.setAttribute("aria-label", `Flip student ID to see the ${flipped ? "front" : "back"}`);
 }
 card.addEventListener("click", flipCard);
 document.querySelector("#flip-card-button").addEventListener("click", flipCard);
