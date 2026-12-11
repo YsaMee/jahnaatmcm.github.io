@@ -1,3 +1,8 @@
+/* styles.css for index.html
+   (legacy.html has its own stylesheet now, left it alone on purpose) */
+
+/* palette + fonts live here as variables so the dark theme below
+   only has to swap colors, nothing else */
 :root {
   color-scheme: light;
   --page: #fbf8fc;
@@ -18,6 +23,7 @@
   --display: "Manrope", sans-serif;
 }
 
+/* dark mode. classy name "data-theme", found it on css-tricks i think */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #18131b;
