@@ -1,4 +1,9 @@
-const projects = [
+// script.js -- everything that makes the portfolio do stuff.
+// order here roughly matches how i added features: projects/certs first,
+// then theme + nav, the id card flip, the connect dialog, and the little
+// rhythm game at the end (that one was a whole weekend, RIP).
+
+var projects = [
   {
     name: "ShareShelf",
     category: "web",
@@ -51,7 +56,8 @@ const projects = [
   }
 ];
 
-const credentials = [
+// these should really live in a json file someday. for now its fine.
+var credentials = [
   { title: "AWS Academy Graduate - Cloud Foundations - Training Badge", issuer: "Amazon Web Services (AWS)", date: "October 2026", year: 2026, month: 10, category: "cloud", id: "", image: "statics/aws-academy-graduate-cloud-foundations-training-bad.png", url: "https://www.credly.com/badges/3b2421f6-8f0b-4147-892f-993625a272c7/linked_in_profile" },
   { title: "Intermediate C++ Programming Techniques", issuer: "Microsoft", date: "March 2026", year: 2026, month: 3, category: "cloud", id: "9J28946EAIE6", url: "https://www.coursera.org/account/accomplishments/certificate/9J28946EAIE6" },
   { title: "Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps)", issuer: "Microsoft", date: "October 2025", year: 2025, month: 10, category: "data", id: "", image: "statics/microsoft-office-specialist-excel-associate-microsoft-365-apps.png", url: "https://www.credly.com/badges/f3f36586-74af-453d-8588-b664b01053b9/linked_in_profile", expires: "Expires October 2030" },
@@ -64,32 +70,31 @@ const credentials = [
   { title: "Input and Interaction", issuer: "University of California San Diego", date: "May 2025", year: 2025, month: 5, category: "ux", id: "T40ZOQWPESBI", url: "https://www.coursera.org/account/accomplishments/verify/T40ZOQWPESBI" }
 ];
 
-const projectGrid = document.querySelector("#project-grid");
-const projectSearch = document.querySelector("#project-search");
-const projectEmpty = document.querySelector("#project-empty");
-const certGrid = document.querySelector("#cert-grid");
-const certSearch = document.querySelector("#cert-search");
-const certEmpty = document.querySelector("#cert-empty");
-const projectDialog = document.querySelector("#project-dialog");
-const dialogContent = document.querySelector("#dialog-content");
-const dialogCount = document.querySelector("#dialog-count");
-let activeProjectFilter = "all";
-let activeCredentialFilter = "all";
-let visibleProjects = projects;
-let currentProjectIndex = 0;
-let lastDialogTrigger = null;
+// grab all the bits of the page we need up front so we dont keep querying
+var projectGrid = document.querySelector("#project-grid");
+var projectSearch = document.querySelector("#project-search");
+var projectEmpty = document.querySelector("#project-empty");
+var certGrid = document.querySelector("#cert-grid");
+var certSearch = document.querySelector("#cert-search");
+var certEmpty = document.querySelector("#cert-empty");
+var projectDialog = document.querySelector("#project-dialog");
+var dialogContent = document.querySelector("#dialog-content");
+var dialogCount = document.querySelector("#dialog-count");
+
+var activeProjectFilter = "all";
+var activeCredentialFilter = "all";
+var visibleProjects = projects;   // what's on screen right now (after filter/search)
+var currentProjectIndex = 0;      // which project the dialog is showing
+var lastDialogTrigger = null;     // element that opened the dialog, so we can focus it back on close
 
 function renderProjects() {
-  const query = projectSearch.value.trim().toLowerCase();
-  visibleProjects = projects.filter(project => {
-    const categoryMatch = activeProjectFilter === "all" || project.category === activeProjectFilter;
-    const textMatch = `${project.name} ${project.tags} ${project.summary}`.toLowerCase().includes(query);
+  var query = projectSearch.value.trim().toLowerCase();
+  visibleProjects = projects.filter(function (project) {
+    var categoryMatch = activeProjectFilter === "all" || project.category === activeProjectFilter;
+    var textMatch = (project.name + " " + project.tags + " " + project.summary).toLowerCase().indexOf(query) !== -1;
     return categoryMatch && textMatch;
   });
-  projectDialog.addEventListener("cancel", event => {
-    event.preventDefault();
-    projectDialog.close();
-  });
+
   projectGrid.innerHTML = visibleProjects.map((project, index) => `
     <article class="project-card" tabindex="0" role="button" aria-label="View case study: ${project.name}" data-visible-index="${index}">
       <div class="project-image-wrap"><img src="${project.image}" alt="${project.alt}" loading="lazy" ${project.name.startsWith("BPulse") ? 'class="image-contain"' : ""}></div>
@@ -100,8 +105,10 @@ function renderProjects() {
       </div>
     </article>`).join("");
   projectEmpty.hidden = visibleProjects.length !== 0;
+
+  // cards are buttons-ish, so they need to work with the keyboard too
   projectGrid.querySelectorAll(".project-card").forEach(card => {
-    const open = () => showProject(Number(card.dataset.visibleIndex), card);
+    var open = () => showProject(Number(card.dataset.visibleIndex), card);
     card.addEventListener("click", open);
     card.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
@@ -113,9 +120,10 @@ function renderProjects() {
 }
 
 function showProject(index, trigger) {
+  // wraparound math so prev/next never go out of bounds
   currentProjectIndex = (index + visibleProjects.length) % visibleProjects.length;
   lastDialogTrigger = trigger || lastDialogTrigger;
-  const project = visibleProjects[currentProjectIndex];
+  var project = visibleProjects[currentProjectIndex];
   dialogContent.innerHTML = `
     <img class="dialog-project-image" src="${project.image}" alt="${project.alt}">
     <div class="dialog-project-content">
@@ -128,19 +136,26 @@ function showProject(index, trigger) {
   if (!projectDialog.open) projectDialog.showModal();
 }
 
+// project filter tabs
 document.querySelectorAll("[data-project-filter]").forEach(button => button.addEventListener("click", () => {
   activeProjectFilter = button.dataset.projectFilter;
   document.querySelectorAll("[data-project-filter]").forEach(tab => {
-    const selected = tab === button;
+    var selected = tab === button;
     tab.classList.toggle("is-selected", selected);
     tab.setAttribute("aria-pressed", String(selected));
   });
   renderProjects();
 }));
 projectSearch.addEventListener("input", renderProjects);
+// todo: debounce the search? probably fine with only 5 projects lol
 document.querySelector(".dialog-close").addEventListener("click", () => projectDialog.close());
 document.querySelector(".dialog-prev").addEventListener("click", () => showProject(currentProjectIndex - 1));
 document.querySelector(".dialog-next").addEventListener("click", () => showProject(currentProjectIndex + 1));
+// esc closes, arrows flip between projects. probably overkill but its fun
+projectDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  projectDialog.close();
+});
 projectDialog.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     event.preventDefault();
@@ -159,21 +174,22 @@ projectDialog.addEventListener("click", event => {
 });
 
 function renderCredentials() {
-  const query = certSearch.value.trim().toLowerCase();
-  const sortBy = document.querySelector("#cert-sort").value;
-  const items = credentials.filter(item => {
-    const categoryMatch = activeCredentialFilter === "all" || item.category === activeCredentialFilter;
-    const textMatch = `${item.title} ${item.issuer} ${item.id}`.toLowerCase().includes(query);
+  var query = certSearch.value.trim().toLowerCase();
+  var sortBy = document.querySelector("#cert-sort").value;
+  var items = credentials.filter(item => {
+    var categoryMatch = activeCredentialFilter === "all" || item.category === activeCredentialFilter;
+    var textMatch = (item.title + " " + item.issuer + " " + item.id).toLowerCase().indexOf(query) !== -1;
     return categoryMatch && textMatch;
   });
   items.sort(sortBy === "issuer"
     ? (a, b) => a.issuer.localeCompare(b.issuer) || b.year - a.year || b.month - a.month
     : (a, b) => b.year - a.year || b.month - a.month || a.title.localeCompare(b.title));
   certGrid.innerHTML = items.map(item => {
-    const badge = item.image
+    // some creds have a real credly badge image, the rest just get initials
+    var badge = item.image
       ? `<span class="cert-badge"><img src="${item.image}" alt="" loading="lazy"></span>`
       : `<span class="cert-badge" aria-hidden="true"><span class="cert-initial">${item.issuer === "Microsoft" ? "MS" : item.issuer.slice(0, 2).toUpperCase()}</span></span>`;
-    const credentialLink = item.url
+    var credentialLink = item.url
       ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer">View credential ↗</a>`
       : "";
     return `<article class="cert-card">${badge}<div class="cert-copy"><h3>${item.title}</h3><p>${item.issuer} · Issued ${item.date}${item.id ? ` · ID: ${item.id}` : ""}${item.expires ? ` · ${item.expires}` : ""}</p>${credentialLink}</div></article>`;
@@ -181,10 +197,11 @@ function renderCredentials() {
   certEmpty.hidden = items.length !== 0;
 }
 
+// cert filter tabs, basically a copy paste of the project ones lol
 document.querySelectorAll("[data-cert-filter]").forEach(button => button.addEventListener("click", () => {
   activeCredentialFilter = button.dataset.certFilter;
   document.querySelectorAll("[data-cert-filter]").forEach(tab => {
-    const selected = tab === button;
+    var selected = tab === button;
     tab.classList.toggle("is-selected", selected);
     tab.setAttribute("aria-pressed", String(selected));
   });
@@ -195,8 +212,13 @@ document.querySelector("#cert-sort").addEventListener("change", renderCredential
 renderProjects();
 renderCredentials();
 
-const root = document.documentElement;
-const themeButtons = document.querySelectorAll(".theme-toggle");
+// XXX the filter tab markup is duplicated for projects/certs, would be nice
+// to factor that out sometime but it works so whatever
+
+/* ---------------------------------- theme ---------------------------------- */
+var root = document.documentElement;
+var themeButtons = document.querySelectorAll(".theme-toggle");
+
 function setTheme(theme, save = true) {
   root.dataset.theme = theme;
   themeButtons.forEach(button => {
@@ -207,18 +229,21 @@ function setTheme(theme, save = true) {
   });
   document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#18131b" : "#fbf8fc";
   if (save) {
+    // private browsing throws on localStorage so wrap it i guess
     try { localStorage.setItem("jahna-portfolio-theme", theme); }
     catch (error) { console.warn("Could not save the color theme preference.", error); }
   }
 }
-let savedTheme = null;
+var savedTheme = null;
 try { savedTheme = localStorage.getItem("jahna-portfolio-theme"); }
 catch (error) { console.warn("Could not read the saved color theme preference.", error); }
 setTheme(savedTheme === "dark" ? "dark" : "light", false);
 themeButtons.forEach(button => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
 
-const menuToggle = document.querySelector(".menu-toggle");
-const navMenu = document.querySelector(".nav-menu");
+/* ------------------------------ mobile nav menu ----------------------------- */
+var menuToggle = document.querySelector(".menu-toggle");
+var navMenu = document.querySelector(".nav-menu");
+
 function closeMenu(returnFocus = false) {
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "Open navigation menu");
@@ -239,9 +264,10 @@ document.addEventListener("keydown", event => {
 document.addEventListener("click", event => {
   if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
 });
-const navLinks = [...document.querySelectorAll(".nav-link")];
-const sectionObserver = new IntersectionObserver(entries => {
-  const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+// highlight whichever section you're currently looking at
+var navLinks = [...document.querySelectorAll(".nav-link")];
+var sectionObserver = new IntersectionObserver(entries => {
+  var visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
   if (!visible) return;
   navLinks.forEach(link => {
     const active = link.hash === `#${visible.target.id}`;
@@ -252,7 +278,9 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, .1, .3, .6] });
 document.querySelectorAll("main section[id]").forEach(section => sectionObserver.observe(section));
 
-const card = document.querySelector("#id-card");
+/* --------------------- the little id card in the about section -------------------- */
+var card = document.querySelector("#id-card");
+
 function flipCard() {
   const flipped = card.classList.toggle("is-flipped");
   card.setAttribute("aria-pressed", String(flipped));
@@ -260,13 +288,14 @@ function flipCard() {
 }
 card.addEventListener("click", flipCard);
 document.querySelector("#flip-card-button").addEventListener("click", flipCard);
+// hover tilt, only for mouse since touch obviously cant hover
 card.addEventListener("pointermove", event => {
   if (event.pointerType === "touch" || card.classList.contains("is-flipped")) return;
-  const bounds = card.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width;
-  const y = (event.clientY - bounds.top) / bounds.height;
-  const rotateY = (x - .5) * 13;
-  const rotateX = (.5 - y) * 11;
+  var bounds = card.getBoundingClientRect();
+  var x = (event.clientX - bounds.left) / bounds.width;
+  var y = (event.clientY - bounds.top) / bounds.height;
+  var rotateY = (x - .5) * 13;
+  var rotateX = (.5 - y) * 11;
   card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
   card.style.setProperty("--glare", String(.1 + Math.max(0, 1 - Math.abs(x - .5) * 2) * .35));
 });
@@ -275,8 +304,9 @@ card.addEventListener("pointerleave", () => {
   card.style.setProperty("--glare", ".15");
 });
 
-const connectDialog = document.querySelector("#connect-dialog");
-const copyFeedback = document.querySelector("#copy-feedback");
+/* ------------------------------- connect dialog ------------------------------ */
+var connectDialog = document.querySelector("#connect-dialog");
+var copyFeedback = document.querySelector("#copy-feedback");
 document.querySelectorAll(".connect-trigger").forEach(button => button.addEventListener("click", () => {
   lastDialogTrigger = button;
   connectDialog.showModal();
@@ -302,16 +332,18 @@ async function copyText(text, successMessage) {
     await navigator.clipboard.writeText(text);
     copyFeedback.textContent = successMessage;
   } catch (error) {
+    // clipboard api needs https (or localhost), everything else gets this sad message
     copyFeedback.textContent = "Copy isn't available in this browser. Please copy the text manually.";
     console.error("Could not copy text to clipboard.", error);
   }
 }
 document.querySelector(".copy-url").addEventListener("click", () => {
-  const portfolioUrl = document.querySelector('link[rel="canonical"]').href;
+  var portfolioUrl = document.querySelector('link[rel="canonical"]').href;
   copyText(portfolioUrl, "Portfolio link copied!");
 });
+// prewritten openers because apparently people need help saying hi
 document.querySelector(".copy-message").addEventListener("click", () => {
-  const greetings = {
+  var greetings = {
     hello: "Hi Jahna! I came across your portfolio and wanted to say hello.",
     project: "Hi Jahna! I saw your portfolio and have a project idea I would love to talk about.",
     collab: "Hi Jahna! I enjoyed seeing your work and would love to explore a collaboration."
@@ -320,27 +352,33 @@ document.querySelector(".copy-message").addEventListener("click", () => {
 });
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
-const laneElements = [...document.querySelectorAll(".game-lane")];
-const gameOverlay = document.querySelector("#game-overlay");
-const startButton = document.querySelector("#game-start");
-const muteButton = document.querySelector(".mute-toggle");
-const scoreElement = document.querySelector("#score");
-const streakElement = document.querySelector("#streak");
-const timerElement = document.querySelector("#timer");
-const game = { active: false, muted: false, score: 0, streak: 0, bestStreak: 0, startedAt: 0, lastSpawn: 0, notes: [], frame: 0, audio: null };
-const laneKeys = ["d", "f", "j", "k"];
-const noteTravel = 1600;
-const hitWindow = 180;
+/* -------------------------------- rhythm game --------------------------------
+   four lanes, d f j k, 30 second rounds. notes are plain divs moved with
+   requestAnimationFrame -- no canvas, no library, barely any math.
+   took me way longer than it should have to get the hit window right. */
+var laneElements = [...document.querySelectorAll(".game-lane")];
+var gameOverlay = document.querySelector("#game-overlay");
+var startButton = document.querySelector("#game-start");
+var muteButton = document.querySelector(".mute-toggle");
+var scoreElement = document.querySelector("#score");
+var streakElement = document.querySelector("#streak");
+var timerElement = document.querySelector("#timer");
 
+var game = { active: false, muted: false, score: 0, streak: 0, bestStreak: 0, startedAt: 0, lastSpawn: 0, notes: [], frame: 0, audio: null };
+var laneKeys = ["d", "f", "j", "k"];
+var noteTravel = 1600;   // ms a note takes to fall, i just tweaked it until it felt ok
+var hitWindow = 180;     // +/- ms around the hit line that still counts
+
+// tiny square-wave blip per lane instead of shipping four sound files
 function playTone(lane) {
   if (game.muted) return;
   try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) return;
     game.audio ||= new AudioContextClass();
     if (game.audio.state === "suspended") game.audio.resume();
-    const oscillator = game.audio.createOscillator();
-    const gain = game.audio.createGain();
+    var oscillator = game.audio.createOscillator();
+    var gain = game.audio.createGain();
     oscillator.type = "square";
     oscillator.frequency.value = [261.63, 329.63, 392, 523.25][lane];
     gain.gain.setValueAtTime(.035, game.audio.currentTime);
@@ -356,12 +394,14 @@ function playTone(lane) {
 
 function updateGame(now) {
   if (!game.active) return;
-  const elapsed = now - game.startedAt;
-  const remaining = Math.max(0, Math.ceil((30000 - elapsed) / 1000));
+  var elapsed = now - game.startedAt;
+  var remaining = Math.max(0, Math.ceil((30000 - elapsed) / 1000));
   timerElement.textContent = String(remaining);
+  // spawn a note every ~0.7s in a random lane. could ramp difficulty over time
+  // but honestly 30 seconds is already enough suffering
   if (now - game.lastSpawn > 720) {
-    const lane = Math.floor(Math.random() * 4);
-    const note = document.createElement("span");
+    var lane = Math.floor(Math.random() * 4);
+    var note = document.createElement("span");
     note.className = "game-note";
     note.setAttribute("aria-hidden", "true");
     laneElements[lane].append(note);
@@ -369,7 +409,7 @@ function updateGame(now) {
     game.lastSpawn = now;
   }
   game.notes = game.notes.filter(note => {
-    const progress = (now - note.time) / noteTravel;
+    var progress = (now - note.time) / noteTravel;
     note.element.style.top = `${Math.min(83, progress * 83)}%`;
     if (progress > .99) {
       note.element.remove();
@@ -418,9 +458,10 @@ function endGame() {
 
 function hitLane(lane) {
   if (!game.active) return;
-  const now = performance.now();
-  const candidates = game.notes.filter(note => note.lane === lane);
-  const hit = candidates.find(note => Math.abs((now - note.time) - noteTravel * .8) <= hitWindow);
+  var now = performance.now();
+  var candidates = game.notes.filter(note => note.lane === lane);
+  // .8 because the hit line sits at 80% down the board
+  var hit = candidates.find(note => Math.abs((now - note.time) - noteTravel * .8) <= hitWindow);
   laneElements[lane].classList.add("is-hit");
   window.setTimeout(() => laneElements[lane].classList.remove("is-hit"), 90);
   if (hit) {
@@ -432,6 +473,7 @@ function hitLane(lane) {
     playTone(lane);
   } else {
     game.streak = 0;
+    //console.log("miss", lane, now); // left this in from tuning the hit window
   }
   scoreElement.textContent = String(game.score).padStart(4, "0");
   streakElement.textContent = `${game.streak}×`;
@@ -439,8 +481,9 @@ function hitLane(lane) {
 
 startButton.addEventListener("click", startGame);
 document.addEventListener("keydown", event => {
+  // dont steal keys while typing or hitting browser shortcuts
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches("input, textarea, select, [contenteditable='true']")) return;
-  const lane = laneKeys.indexOf(event.key.toLowerCase());
+  var lane = laneKeys.indexOf(event.key.toLowerCase());
   if (lane !== -1) {
     event.preventDefault();
     hitLane(lane);

@@ -46,6 +46,9 @@
     }
   }
   </script>
+  <!-- head script: github pages serves the site from a subdirectory so the
+       canonical/og urls have to be fixed up at runtime. easier than keeping
+       them hardcoded and forgetting to update them -->
   <script>
     const canonical = document.querySelector('link[rel="canonical"]');
     canonical.href = location.origin + location.pathname;
@@ -87,6 +90,7 @@
   </header>
 
   <main id="main">
+    <!-- hero -->
     <section class="hero section-shell" id="home" aria-labelledby="hero-title">
       <div class="hero-topline">
         <p class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE · MMCM</p>
@@ -137,6 +141,7 @@
         </aside>
       </div>
       <div class="summary-strip" aria-label="Portfolio at a glance">
+        <!-- numbers hardcoded for now, update when i add more projects -->
         <div><strong>05</strong><span>PROJECTS<br>BUILT WITH CARE</span></div>
         <div><strong>10</strong><span>CERTIFICATIONS<br>&amp; CREDENTIALS</span></div>
         <div><strong>04</strong><span>DISCIPLINES<br>IN THE MIX</span></div>
@@ -144,6 +149,7 @@
       </div>
     </section>
 
+    <!-- projects. cards get rendered by script.js into #project-grid -->
     <section class="content-section section-shell" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <div><p class="eyebrow">SELECTED WORK <span class="heading-mark">✳</span></p><h2 id="projects-title">Made with a<br><span>little bit of everything.</span></h2></div>
@@ -162,6 +168,7 @@
       <p class="empty-state" id="project-empty" hidden>No projects match that search. Try another keyword.</p>
     </section>
 
+    <!-- certifications -->
     <section class="content-section cert-section" id="certifications" aria-labelledby="certifications-title">
       <div class="section-shell">
         <div class="section-heading cert-heading">
@@ -186,6 +193,7 @@
       </div>
     </section>
 
+    <!-- about + the flip card -->
     <section class="content-section about-section section-shell" id="about" aria-labelledby="about-title">
       <div class="section-heading about-heading">
         <div><p class="eyebrow">A LITTLE ABOUT ME <span class="heading-mark">✳</span></p><h2 id="about-title">The person behind<br><span>the pixels.</span></h2></div>
