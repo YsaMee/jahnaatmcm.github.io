@@ -5,8 +5,8 @@ const projects = [
     image: "statics/shareshelf.png",
     alt: "ShareShelf student resource-sharing web app",
     tags: "Group project · Python · Django · SWI-Prolog · Web app",
-    summary: "A student resource-sharing web app for donating or lending academic supplies.",
-    details: "ShareShelf brings students together to donate or lend academic supplies, request items, arrange handoffs, and track returns. It combines a Django web app with a SWI-Prolog-powered system.",
+    summary: "A web app where students can lend, donate, or request academic supplies.",
+    details: "Students can list supplies to lend or donate, request items, arrange a handoff, and keep track of returns. ShareShelf uses Django and SWI-Prolog.",
     repo: "https://github.com/YsaMee/ShareShelf"
   },
   {
@@ -25,8 +25,8 @@ const projects = [
     image: "statics/pauseplay.png",
     alt: "Pause+Play wellness prototype screens",
     tags: "Prototype · UX/UI · Gamification · Wellness",
-    summary: "An HCI research prototype for building healthier gaming habits.",
-    details: "Pause+Play explores non-intrusive reminders, mood journaling, and gamified wellness features to help gamers build healthier habits.",
+    summary: "A research prototype about healthier gaming habits.",
+    details: "Pause+Play combines gentle reminders, mood journaling, and game-like features to encourage healthier gaming habits.",
     repo: "https://github.com/YsaMee/Pause-Play"
   },
   {
@@ -36,7 +36,7 @@ const projects = [
     alt: "Malayan Colleges Mixdown rhythm game",
     tags: "Python · Pygame · Game development · Custom music",
     summary: "A rhythm game with a custom chiptune remix of the MMCM Hymn.",
-    details: "Malayan Colleges Mixdown is a Python and Pygame rhythm game built around a custom chiptune remix of the Mapúa Malayan Colleges Mindanao Hymn.",
+    details: "A Python and Pygame rhythm game set to a chiptune remix of the Mapúa Malayan Colleges Mindanao Hymn.",
     repo: "https://github.com/YsaMee/Malayan-Colleges-Mixdown"
   },
   {
@@ -46,7 +46,7 @@ const projects = [
     alt: "Traveler's Tavern self-ordering restaurant kiosk",
     tags: "Python · Text UI · Menu system · Receipt generation",
     summary: "A Python command-line mock kiosk for a self-ordering restaurant.",
-    details: "Traveler's Tavern is a text-based restaurant kiosk where customers can customize orders and receive a generated receipt.",
+    details: "A text-based restaurant kiosk where customers can customize an order and get a receipt.",
     repo: "https://github.com/YsaMee/TravelersTavern"
   }
 ];
@@ -312,9 +312,9 @@ document.querySelector(".copy-url").addEventListener("click", () => {
 });
 document.querySelector(".copy-message").addEventListener("click", () => {
   const greetings = {
-    hello: "Hi Jahna! I came across your portfolio and wanted to say hello.",
-    project: "Hi Jahna! I saw your portfolio and have a project idea I would love to talk about.",
-    collab: "Hi Jahna! I enjoyed seeing your work and would love to explore a collaboration."
+    hello: "Hi Jahna, I found your portfolio and wanted to say hi.",
+    project: "Hi Jahna, I have a project idea I'd like to run by you.",
+    collab: "Hi Jahna, would you be open to working together on something?"
   };
   copyText(greetings[document.querySelector("#message-select").value], "Your note is ready to paste into a message.");
 });
